@@ -1,0 +1,7 @@
+spring:
+  profiles:
+    active: dev
+  data:
+    redis:
+      host: 192.168.252.132
+      port: 6379

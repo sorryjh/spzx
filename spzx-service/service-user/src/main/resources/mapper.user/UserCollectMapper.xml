@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.atguigu.spzx.user.mapper.UserCollectMapper">
+
+    <resultMap id="userCollectMap" type="com.atguigu.spzx.model.entity.user.UserCollect" autoMapping="true">
+    </resultMap>
+
+    <sql id="columns">
+        id,user_id,sku_id,create_time,update_time,is_deleted
+    </sql>
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        insert into user_collect (
+            id, user_id, sku_id
+        ) values (
+            #{id}, #{userId}, #{skuId}
+        )
+    </insert>
+
+    <delete id="deleteByUserIdAndSkuId">
+        update user_collect set is_deleted = id, update_time = now()
+        where user_id = #{userId} and sku_id = #{skuId} and is_deleted = 0
+    </delete>
+
+    <select id="getByUserIdAndSkuId" resultMap="userCollectMap">
+        select <include refid="columns" />
+        from user_collect
+        where user_id = #{userId} and sku_id = #{skuId} and is_deleted = 0
+    </select>
+
+    <select id="findPageByUserId" resultMap="userCollectMap">
+        select <include refid="columns" />
+        from user_collect
+        where user_id = #{userId} and is_deleted = 0
+        order by id desc
+    </select>
+
+</mapper>

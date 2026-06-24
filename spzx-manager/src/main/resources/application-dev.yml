@@ -1,0 +1,40 @@
+# 配置服务端口号
+server:
+  port: 8501
+
+# 配置数据库连接信息
+spring:
+  application:
+    name: spzx-manager
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.252.132:8848
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.252.132:3306/db_spzx?characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  # Redis的相关配置
+  data:
+    redis:
+      host: 192.168.252.132
+      port: 6379
+#  password: 1234
+
+spzx:
+  auth:
+    noAuthUrls:
+      - /admin/system/index/login
+      - /admin/system/index/generateValidateCode
+  minio:
+    endpointUrl: http://192.168.252.132:9001
+    accessKey: admin
+    secreKey: admin123456
+    bucketName: spzx-bucket
+
+# mybatis的配置
+mybatis:
+  config-location: classpath:/mybatis-config.xml
+  mapper-locations: classpath:/mapper/*/*.xml

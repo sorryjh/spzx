@@ -1,0 +1,1 @@
+import{aN as e}from"./index-DNr52XXC.js";const l=t=>e.get(`/user/collect/auth/add/${t}`),s=t=>e.get(`/user/collect/auth/cancel/${t}`),o=t=>e.get(`/user/collect/auth/isCollected/${t}`),a=()=>e.get("/user/collect/auth/list");export{l as a,s as c,a as g,o as i};

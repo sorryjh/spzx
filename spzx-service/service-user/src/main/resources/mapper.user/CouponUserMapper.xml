@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.atguigu.spzx.user.mapper.CouponUserMapper">
+
+    <resultMap id="couponUserMap" type="com.atguigu.spzx.model.entity.coupon.CouponUser" autoMapping="true">
+    </resultMap>
+
+    <sql id="columns">
+        id,user_id,coupon_id,coupon_name,coupon_type,amount,discount,min_amount,use_status,use_time,order_id,start_time,end_time,create_time,update_time,is_deleted
+    </sql>
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        insert into coupon_user (
+            id, user_id, coupon_id, coupon_name, coupon_type, amount, discount,
+            min_amount, use_status, start_time, end_time
+        ) values (
+            #{id}, #{userId}, #{couponId}, #{couponName}, #{couponType}, #{amount}, #{discount},
+            #{minAmount}, #{useStatus}, #{startTime}, #{endTime}
+        )
+    </insert>
+
+    <select id="findUnusedByUserId" resultMap="couponUserMap">
+        select <include refid="columns" />
+        from coupon_user
+        where user_id = #{userId} and use_status = 0 and is_deleted = 0
+        order by id desc
+    </select>
+
+    <select id="getById" resultMap="couponUserMap">
+        select <include refid="columns" />
+        from coupon_user
+        where id = #{id} and is_deleted = 0
+    </select>
+
+    <update id="updateById">
+        update coupon_user
+        set use_status = #{useStatus}, use_time = #{useTime}, order_id = #{orderId}, update_time = now()
+        where id = #{id}
+    </update>
+
+    <select id="getByUserIdAndCouponId" resultMap="couponUserMap">
+        select <include refid="columns" />
+        from coupon_user
+        where user_id = #{userId} and coupon_id = #{couponId} and use_status = 0 and is_deleted = 0
+        limit 1
+    </select>
+
+</mapper>

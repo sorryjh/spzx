@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.atguigu.spzx.user.mapper.CouponMapper">
+
+    <resultMap id="couponMap" type="com.atguigu.spzx.model.entity.coupon.Coupon" autoMapping="true">
+    </resultMap>
+
+    <sql id="columns">
+        id,coupon_name,coupon_type,amount,discount,min_amount,start_time,end_time,status,create_time,update_time,is_deleted
+    </sql>
+
+    <select id="findNewUserCoupons" resultMap="couponMap">
+        select <include refid="columns" />
+        from coupon
+        where status = 1 and is_deleted = 0
+        order by id asc
+        limit 3
+    </select>
+
+</mapper>

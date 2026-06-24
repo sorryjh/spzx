@@ -1,0 +1,1 @@
+import{ai as n,i as r}from"./index-DNr52XXC.js";const c=n("trade",()=>{const e=r(null),a=r("cart");function t(o){e.value=o,a.value="buynow"}function u(){e.value=null,a.value="cart"}return{buyNowTrade:e,tradeType:a,setBuyNowTrade:t,clearTrade:u}});export{c as u};

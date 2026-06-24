@@ -1,0 +1,1 @@
+import{aN as t}from"./index-DNr52XXC.js";const c=()=>t.get("/product/index"),g=(e,o,r)=>t.get(`/product/${e}/${o}`,{params:r}),s=e=>t.get(`/product/sku/${e}`),d=()=>t.get("/product/category/findCategoryTree");export{d as a,g as b,s as c,c as g};

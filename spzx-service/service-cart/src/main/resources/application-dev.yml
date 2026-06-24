@@ -1,0 +1,14 @@
+server:
+  port: 8513
+
+spring:
+  application:
+    name: service-cart
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.252.132:8848
+  data:
+    redis:
+      host: 192.168.252.132
+      port: 6379

@@ -1,0 +1,79 @@
+@import './variables.css';
+@import './glass.css';
+@import './animation.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--glass-font-family);
+  font-size: var(--glass-font-md);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--glass-text);
+  background-color: var(--glass-bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+ul, ol { list-style: none; }
+
+#app {
+  min-height: 100vh;
+  background: var(--glass-bg);
+}
+
+:root:root {
+  --van-primary-color: var(--glass-primary);
+  --van-danger-color: #EF4444;
+  --van-success-color: #22C55E;
+  --van-warning-color: #F59E0B;
+  --van-text-color: var(--glass-text);
+  --van-text-color-2: var(--glass-text-secondary);
+  --van-text-color-3: var(--glass-text-muted);
+  --van-border-color: rgba(0, 0, 0, 0.06);
+  --van-background: var(--glass-bg);
+  --van-background-2: var(--glass-bg-card);
+  --van-active-color: rgba(0, 0, 0, 0.04);
+  --van-font-size-xs: var(--glass-font-xs);
+  --van-font-size-sm: var(--glass-font-sm);
+  --van-font-size-md: var(--glass-font-md);
+  --van-font-size-lg: var(--glass-font-lg);
+  --van-radius-sm: var(--glass-radius-sm);
+  --van-radius-md: var(--glass-radius-md);
+  --van-radius-lg: var(--glass-radius-lg);
+  --van-radius-round: var(--glass-radius-round);
+}
+
+.van-button { border-radius: var(--glass-radius-round) !important; font-weight: 700 !important; }
+.van-button--primary { background: linear-gradient(135deg, var(--glass-primary), var(--glass-primary-dark)) !important; border-color: transparent !important; box-shadow: var(--glass-shadow-gold) !important; }
+.van-button--primary:active { transform: scale(0.96) !important; }
+.van-button--danger { background: linear-gradient(135deg, #EF4444, #DC2626) !important; border-color: transparent !important; }
+.van-button--default { background: var(--glass-bg-elevated) !important; border-color: var(--glass-border) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; }
+.van-nav-bar { background: rgba(250, 250, 249, 0.92) !important; backdrop-filter: blur(var(--glass-blur-heavy)) !important; -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) !important; border-bottom: 1px solid var(--glass-border-subtle) !important; }
+.van-nav-bar__title { font-family: var(--glass-font-family-heading) !important; font-weight: 700 !important; color: var(--glass-text) !important; }
+.van-popup--bottom { border-radius: var(--glass-radius-xl) var(--glass-radius-xl) 0 0 !important; }
+.van-dialog { border-radius: var(--glass-radius-lg) !important; backdrop-filter: blur(var(--glass-blur-heavy)) !important; -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) !important; }
+.van-toast { border-radius: var(--glass-radius-lg) !important; background: rgba(28, 25, 23, 0.88) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; }
+.van-checkbox__icon--checked .van-icon { background: linear-gradient(135deg, var(--glass-primary), var(--glass-primary-dark)) !important; border-color: transparent !important; box-shadow: 0 2px 8px rgba(202, 138, 4, 0.25) !important; }
+.van-tabs__line { background: linear-gradient(90deg, var(--glass-primary), var(--glass-primary-light)) !important; box-shadow: 0 2px 8px rgba(202, 138, 4, 0.3) !important; }
+.van-tab--active { color: var(--glass-primary) !important; font-weight: 700 !important; }
+.van-loading__spinner { color: var(--glass-primary) !important; }
+.van-overlay { background: rgba(0, 0, 0, 0.4) !important; backdrop-filter: blur(4px) !important; -webkit-backdrop-filter: blur(4px) !important; }

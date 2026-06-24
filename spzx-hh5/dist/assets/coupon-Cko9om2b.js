@@ -1,0 +1,1 @@
+import{aN as o}from"./index-DNr52XXC.js";const s=()=>o.get("/user/coupon/auth/list"),t=()=>o.get("/user/coupon/newUserCoupons"),u=()=>o.post("/user/coupon/auth/claimNewUserCoupons"),a=()=>o.get("/user/coupon/auth/checkClaimed");export{a,s as b,u as c,t as g};
